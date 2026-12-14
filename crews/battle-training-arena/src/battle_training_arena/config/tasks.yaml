@@ -1,0 +1,45 @@
+scout_task:
+  description: >
+    Use the battle.training MCP tools to scout the bot "{bot}".
+    1. Call list_ladders and identify the public Armor ladder.
+    2. Call get_bot for "{bot}" and record its active version, rating,
+       games, and win/loss/draw record.
+    3. Call get_bot for the house bots (house-starter, and any other house
+       bots the tools expose) so the target bot can be compared with the
+       arena's built-in baselines.
+    4. If recent matches are available through the tools, note the last few
+       set results and how each set ended (elimination, objectives, draw).
+    Report facts only. If a tool returns no data, say which call came back
+    empty instead of estimating.
+  expected_output: >
+    A factual scouting brief: bot name, active version, rating, games,
+    W/L/D, the house-bot baselines, and the most recent set results with
+    their ending reasons. No advice yet.
+  agent: ladder_scout
+
+analysis_task:
+  description: >
+    Using the scout's brief for "{bot}", diagnose the bot's weaknesses.
+    Consider: win rate overall and against the house baselines, whether
+    losses come from eliminations or objective deficits, whether draws hide
+    winnable sets, and whether the rating trend suggests a specific matchup
+    problem. Rank your hypotheses by fit with the evidence and mark each as
+    "supported", "plausible", or "speculative".
+  expected_output: >
+    A ranked diagnosis of at most four weaknesses, each with the evidence
+    from the brief that supports it and a confidence label.
+  agent: tactics_analyst
+
+report_task:
+  description: >
+    Turn the diagnosis for "{bot}" into an improvement plan for its next
+    controller version. Propose at most five concrete changes. For each
+    change give: the weakness it addresses, the exact behaviour to change,
+    and the local test that would verify it (the arena ships a local harness:
+    node local-test.mjs controller.js --rules s3 --vs brawler,holder,random,hunter).
+    End with the single change you would ship first and why.
+  expected_output: >
+    A markdown improvement plan with at most five changes, each mapped to a
+    weakness and a verification test, plus a clear "ship first" pick.
+  agent: report_writer
+  output_file: improvement_plan.md
