@@ -1,0 +1,13 @@
+[project]
+name = "battle-training-arena"
+version = "0.1.0"
+description = "CrewAI crew that scouts the battle.training tank-battle ladder over MCP and writes a bot improvement report"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "crewai>=0.152.0",
+    "crewai-tools[mcp]>=0.152.0",
+    "python-dotenv==1.0.0",
+]
+
+[project.scripts]
+battle_training_arena = "battle_training_arena.main:run"
